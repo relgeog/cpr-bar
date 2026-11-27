@@ -1,0 +1,20 @@
+name: unzip
+on:
+  push:
+    paths: ["cpr-bar.zip"]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q cpr-bar.zip
+          cp -a cpr-bar/. .
+          rm -rf cpr-bar cpr-bar.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "CPR BAR 1.0.0"
+          git push
